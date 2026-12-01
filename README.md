@@ -13,7 +13,7 @@ python -m alembic upgrade head
 python -m uvicorn app.main:app
 ```
 
-Set `APP_DB_URL` in the execution environment. For tests, also set `APP_DATABASE_ADMIN_URL` and `APP_DATABASE_TEST_URL`; use a dedicated test database. The fixture creates that database when the configured admin role permits it, then creates and drops only this project's tables. `APP_DATABASE_URL` must point to the same test database during pytest because the application engine is initialized from that variable. All configuration is loaded from environment variables.
+Set `APP_DB_URL` in the execution environment. For tests, also set `APP_DATABASE_ADMIN_URL` and `APP_DATABASE_TEST_URL`; use a dedicated test database. The fixture creates that database when the configured admin role permits it, then creates and drops only this project's tables. During pytest, `APP_DATABASE_URL` defaults to `APP_DATABASE_TEST_URL` when unset; set it explicitly if the test process needs a different application URL. All configuration is loaded from environment variables.
 
 ```bash
 export APP_DATABASE_URL="$APP_DATABASE_TEST_URL"

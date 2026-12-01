@@ -11,7 +11,6 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
-from app import db as app_db
 from app.models.base import Base
 from app.models.duplicate import DuplicateDecision, SDItem  # noqa: F401
 
@@ -21,6 +20,12 @@ def _required_url(name: str) -> str:
     if not value:
         raise RuntimeError(f"set {name} in the test environment")
     return value
+
+
+if not os.getenv("APP_DATABASE_URL", "").strip():
+    os.environ["APP_DATABASE_URL"] = _required_url("APP_DATABASE_TEST_URL")
+
+from app import db as app_db
 
 
 def _ensure_database(admin_url: str, test_url: str) -> None:
