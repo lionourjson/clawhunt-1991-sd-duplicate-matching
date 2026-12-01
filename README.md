@@ -13,10 +13,9 @@ python -m alembic upgrade head
 python -m uvicorn app.main:app
 ```
 
-Set `APP_DB_URL` in the execution environment. For tests, also set `APP_DATABASE_ADMIN_URL` and `APP_DATABASE_TEST_URL`; use a dedicated test database. The fixture creates that database when the configured admin role permits it, then creates and drops only this project's tables. During pytest, `APP_DATABASE_URL` defaults to `APP_DATABASE_TEST_URL` when unset; set it explicitly if the test process needs a different application URL. All configuration is loaded from environment variables.
+Set `APP_DB_URL` in the execution environment. For tests, `APP_DATABASE_TEST_URL` and `APP_DATABASE_ADMIN_URL` can provide explicit URLs; use a dedicated test database. When the test URL is absent, the fixture builds one from `APP_DATABASE_HOST` / `PGHOST`, `APP_DATABASE_PORT` / `PGPORT`, `APP_DATABASE_USER` / `PGUSER`, and `APP_DATABASE_PASSWORD` / `PGPASSWORD`. The local defaults are host `127.0.0.1`, port `5432`, role `postgres`, and isolated database `clawhunt_1991_test`; override the database name with `APP_DATABASE_TEST_NAME`. No password is embedded in the repository. When the admin URL is absent, it is derived from the test URL with database `postgres`. The fixture creates the dedicated test database when the configured role permits it, then creates and drops only this project's tables. During pytest, `APP_DATABASE_URL` defaults to the test URL when unset; set it explicitly if the test process needs a different application URL.
 
 ```bash
-export APP_DATABASE_URL="$APP_DATABASE_TEST_URL"
 python -m pytest -v
 python -m scripts.evaluate_precision --output reports/precision.md
 ```
